@@ -1,0 +1,20 @@
+{
+  "title": "Haberman-Tataru (2013) Global 3D C^1 Calderon Uniqueness from Weak H^1 DtN Data in Lean 4",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 (v4.36.0) + Mathlib formalization of Haberman-Tataru (2013) Theorem 1.1: global 3D C^1 Calderon uniqueness directly from weak H^1(Q_L) DtN data (zero second derivatives, zero Holder exponent alpha > 0, zero smallness) via averaged Bourgain X_{zeta,tau}^{1/2} spaces, together with an explicit strict-separation witness gamma in C^1 \\ union_{alpha > 0} C^{1,alpha}.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Calderon problem",
+    "Haberman-Tataru",
+    "C^1 conductivity",
+    "Bourgain spaces",
+    "complex geometrical optics"
+  ]
+}

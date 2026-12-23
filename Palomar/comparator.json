@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "HabermanTataruC1Calderon3DChallenge.exists_unique_weakIsoDirichletLift",
+    "HabermanTataruC1Calderon3DChallenge.embH1_mem_H10Box3_of_C1_compact_support",
+    "HabermanTataruC1Calderon3DChallenge.haberman_tataru_c1_calderon_3D_H1",
+    "HabermanTataruC1Calderon3DChallenge.haberman_tataru_c1_strict_separation_witness_3D"
+  ],
+  "definition_names": [
+    "HabermanTataruC1Calderon3DChallenge.isoMat3",
+    "HabermanTataruC1Calderon3DChallenge.boxCoordEquiv",
+    "HabermanTataruC1Calderon3DChallenge.boxCube",
+    "HabermanTataruC1Calderon3DChallenge.boxPoint",
+    "HabermanTataruC1Calderon3DChallenge.boxSetND",
+    "HabermanTataruC1Calderon3DChallenge.gradVec",
+    "HabermanTataruC1Calderon3DChallenge.VanishesBoxBdryR",
+    "HabermanTataruC1Calderon3DChallenge.jet4",
+    "HabermanTataruC1Calderon3DChallenge.IsH1Jet",
+    "HabermanTataruC1Calderon3DChallenge.H1Box3",
+    "HabermanTataruC1Calderon3DChallenge.H10Box3",
+    "HabermanTataruC1Calderon3DChallenge.h1AnisoBilin",
+    "HabermanTataruC1Calderon3DChallenge.IsWeakH1IsoHarmonic",
+    "HabermanTataruC1Calderon3DChallenge.HasEqualWeakH1IsoDtN",
+    "HabermanTataruC1Calderon3DChallenge.cornerSqTrace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

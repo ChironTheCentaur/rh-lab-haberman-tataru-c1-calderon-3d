@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Haberman-Tataru (2013) Global 3D C^1 Calderon Uniqueness from Weak H^1 DtN Data
+  description: Standalone Lean 4 (v4.36.0) + Mathlib formalization of Haberman-Tataru (2013, Duke Mathematical
+    Journal) Theorem 1.1 establishing global 3D C^1 Calderon uniqueness directly from the non-vacuous
+    Hilbert Sobolev weak H^1(Q_L) conormal Dirichlet-to-Neumann (DtN) pairing on Q_L = (-L/2, L/2]^3,
+    breaking through the C^{3/2} barrier with zero second derivatives, zero Holder gradient modulus alpha
+    > 0, zero smallness restriction, and zero C^2 Dirichlet solver assumptions. Proved via Bourgain X_{zeta,tau}^{1/2}
+    averaged symbol energy estimates over rotated 3D CGO frames, simultaneous Markov pigeonhole, compactly
+    supported C^1 -> H^1_0(Q_L) embedding, zero-mollification C^1 CGO quasimodes, and an exact zero-mollification
+    C^1 weak Alessandrini identity. Includes an explicit compactly supported elliptic strict-separation
+    witness gamma in C^1 \ union_{alpha > 0} C^{1,alpha} together with unique weak H^1(Q_3) solvability
+    on the corner trace cornerSqTrace 3.
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  msc2020:
+  - 35R30
+  - 35J15
+  - 35J20
+sources:
+- title: Uniqueness in Calderon's problem with Lipschitz conductivities
+  authors:
+  - Boaz Haberman
+  - Daniel Tataru
+  type: paper
+  location: Duke Mathematical Journal 162 (2013), no. 3, 496-516; doi:10.1215/00127094-2019591
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes Theorem 1.1 (global 3D uniqueness for arbitrary C^1 positive uniformly elliptic conductivities
+    with tsupport(gamma - 1) subset closedBall 0 R, 2R < L, zero smallness restriction, zero Holder exponent
+    alpha > 0) directly from equal weak H^1(Q_L) conormal DtN pairings via averaged Bourgain X_{zeta,tau}^{1/2}
+    spaces and zero-mollification C^1 CGO quasimodes.
+- title: Global uniqueness in the impedance-imaging problem for less regular conductivities
+  authors:
+  - Russell M. Brown
+  type: paper
+  location: SIAM Journal on Mathematical Analysis 27 (1996), no. 4, 1049-1056; doi:10.1137/S0036141094271132
+  relationship: extends
+  author_endorsement: n/a
+  note: Strictly surpasses the C^{3/2 + eps} / C^{1,alpha} (alpha > 0) regularity threshold, witnessed
+    formally by haberman_tataru_c1_strict_separation_witness_3D constructing gamma in C^1 \ union_{alpha
+    > 0} C^{1,alpha}.
+completeness:
+  scope: complete
+  note: All four compared theorem proofs in Palomar/Solution.lean and all nine audited declarations in
+    LipschitzCalderon3DHabermanTataru.lean verify with zero sorry, zero native_decide, and strictly standard
+    Lean axioms (propext, Classical.choice, Quot.sound). Palomar/Challenge.lean contains four deliberate
+    sorry placeholders checked against Palomar/Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized Bourgain X_{zeta,tau}^{1/2} averaged symbol energy bounds over rotated
+      3D CGO frames, simultaneous Markov pigeonhole, compactly supported C^1 embedding into H^1_0(Q_L),
+      zero-mollification C^1 CGO quasimodes, exact C^1 weak Alessandrini identity, global 3D C^1 Calderon
+      uniqueness, and the explicit non-Holder C^1 strict-separation witness.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is checked
+    by the Lean 4 kernel using strictly standard axioms. Supporting files under MathlibExt/ include verbatim
+    Apache-2.0 helpers from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Formalizes the C^1 branch of Haberman-Tataru
+    (2013) Theorem 1.1 on the 3D coordinate cube Q_L = (-L/2, L/2]^3 directly in the weak H^1(Q_L) conormal
+    DtN formulation for arbitrary C^1 conductivities with tsupport(gamma - 1) subset closedBall 0 R (2R
+    < L) and zero smallness restriction. Discontinuous-gradient W^{1,infty} Lipschitz conductivities (Caro-Rogers
+    2016) are outside C^1 scope.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero warnings, and
+    all audited declarations strictly within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: HabermanTataruC1Calderon3DChallenge
+  statements:
+  - source: Unconditional Lax-Milgram weak H^1(Q_L) Dirichlet solvability for continuous uniformly elliptic
+      conductivities
+    lean: HabermanTataruC1Calderon3DChallenge.exists_unique_weakIsoDirichletLift
+    module: Palomar.Solution
+    status: proved
+    note: Bridges H^1(Q_L) weak Dirichlet lifting to BoxSobolevH1DtN3D.weakAnisoDirichletLift.
+  - source: Compactly supported C^1 embedding into H^1_0(Q_L)
+    lean: HabermanTataruC1Calderon3DChallenge.embH1_mem_H10Box3_of_C1_compact_support
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to LipschitzCalderon3DHabermanTataru.embH1_mem_H10Box3_of_C1_compact_support.
+  - source: Haberman-Tataru (2013) Theorem 1.1 global 3D C^1 Calderon uniqueness directly from weak H^1(Q_L)
+      DtN data
+    lean: HabermanTataruC1Calderon3DChallenge.haberman_tataru_c1_calderon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to LipschitzCalderon3DHabermanTataru.haberman_tataru_c1_calderon_3D_H1.
+  - source: Explicit strict-separation witness gamma in C^1 \ union_{alpha > 0} C^{1,alpha} with weak
+      H^1 corner-trace solvability
+    lean: HabermanTataruC1Calderon3DChallenge.haberman_tataru_c1_strict_separation_witness_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to LipschitzCalderon3DHabermanTataru.haberman_tataru_c1_strict_separation_witness_3D.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes verbatim upstream Apache-2.0
+  helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
